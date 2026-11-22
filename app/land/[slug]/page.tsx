@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const l = find((await params).slug);
   if (!l) return {};
   return {
-    title: `${l.title}, ${l.location} | MJFolio, LLC`,
+    title: `${l.title}, ${l.location} | BeTheNextOwner`,
     description: `${l.summary} ${money(l.cashPrice)} cash or ${money(l.terms.down)} down + ${money(l.terms.monthly)}/mo, plus a ${money(l.docFee)} doc fee.`,
     openGraph: { images: [photoSrc(l, l.photos[0])] },
   };

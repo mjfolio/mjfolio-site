@@ -4,7 +4,7 @@ import SiteHeader from "../site-header";
 import { listings, money, photoSrc } from "./listings";
 
 export const metadata = {
-  title: "Land for Sale | MJFolio, LLC",
+  title: "Land for Sale | BeTheNextOwner",
   description:
     "Affordable vacant land in Florida, sold directly by the owner. Pay cash or choose low monthly payments with no credit check.",
 };
