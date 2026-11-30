@@ -16,16 +16,41 @@ type W = Window & { fbq?: (...a: unknown[]) => void; gtag?: (...a: unknown[]) =>
 // One ID per form submission, sent with the form so the server's Conversions API event matches the pixel's.
 export const newEventId = () => crypto.randomUUID();
 
-// Call after a form is sent. `form` is "buyer" (listing inquiry) or "alerts" (new-land signup).
+// Ad/mailer source tag: links carry ?src=channel-buyertype (e.g. cl-home, fbgroup-future, wave11). The most
+// recent tag is kept for 90 days, so a visitor who clicks an ad and comes back later is still credited to it.
+const SRC_KEY = "btno_src";
+const SRC_DAYS = 90;
+
+function captureSource() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const raw = q.get("src") || q.get("utm_source");
+    const src = raw?.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    if (src) localStorage.setItem(SRC_KEY, JSON.stringify({ src, page: window.location.pathname, at: Date.now() }));
+  } catch {} // storage blocked (private mode): skip
+}
+
+// Sent with every form: { src, src_page } or {} when the visitor didn't come from a tagged link.
+export function getSource(): { src?: string; src_page?: string } {
+  try {
+    const s = JSON.parse(localStorage.getItem(SRC_KEY) || "null");
+    if (s?.src && Date.now() - s.at < SRC_DAYS * 864e5) return { src: s.src, src_page: s.page };
+  } catch {}
+  return {};
+}
+
+// Call after a form is sent. `form` is "buyer" (listing inquiry), "alerts" (new-land signup) or "seller".
 export function trackLead(form: string, property: string | undefined, eventId: string) {
   const w = window as W;
-  w.fbq?.("track", "Lead", { content_name: property || form, content_category: form }, { eventID: eventId });
-  w.gtag?.("event", "generate_lead", { form, property });
+  const src = getSource().src || "direct";
+  w.fbq?.("track", "Lead", { content_name: property || form, content_category: form, src }, { eventID: eventId });
+  w.gtag?.("event", "generate_lead", { form, property, src });
 }
 
 export default function Tracking() {
   const path = usePathname();
   const first = useRef(true);
+  useEffect(captureSource, [path]);
   // The pixel snippet counts the first page view; client-side navigation needs one per later route.
   useEffect(() => {
     if (first.current) {
