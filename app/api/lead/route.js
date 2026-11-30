@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { sendMetaLead } from './meta-capi';
+import { addLeadToSheet } from './sheet';
 
 // Emails a landing-page form submission to LEAD_TO (defaults to EMAIL_USER).
 // Seller responses come from the home page; buyer inquiries (kind: 'buyer') from /land listings.
@@ -66,6 +67,9 @@ export async function POST(request) {
     ? sendMetaLead({ request, lead, form: alerts ? 'alerts' : 'buyer', eventId: clean(body.event_id, 64) })
     : null;
 
+  // Every lead (buyer, alerts signup, seller) is also added to the Google Sheet lead list.
+  const sheetRow = addLeadToSheet({ kind: alerts ? 'alerts' : buyer ? 'buyer' : 'seller', lead });
+
   try {
     await transporter.sendMail({
       from: `BeTheNextOwner Website <${process.env.EMAIL_USER}>`,
@@ -74,10 +78,11 @@ export async function POST(request) {
       subject,
       text,
     });
-    await metaLead;
+    await Promise.all([metaLead, sheetRow]);
     return Response.json({ ok: true });
   } catch (err) {
     console.error(err);
+    await sheetRow; // still save the lead to the sheet when the email fails
     return Response.json({ ok: false, error: 'email failed' }, { status: 500 });
   }
 }
