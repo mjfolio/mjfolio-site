@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader, { PHONE, TEL } from "../../site-header";
+import AlertsForm from "../alerts-form";
 import BuyerForm from "../buyer-form";
 import Gallery from "../gallery";
 import { listings, money, photoSrc } from "../listings";
@@ -82,6 +83,9 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               Information is believed accurate but not guaranteed. Buyers should verify zoning, utilities, and
               intended use with the county before purchase.
             </p>
+            <div className="mt-8">
+              <AlertsForm source={`Listing: ${l.title}, ${l.location}`} />
+            </div>
           </div>
 
           <div className="space-y-4 md:sticky md:top-4">

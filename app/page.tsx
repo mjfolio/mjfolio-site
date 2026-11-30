@@ -111,9 +111,16 @@ export default function Home() {
           <div className="mx-auto max-w-5xl space-y-3 px-4 text-sm text-stone-600">
             <h2 className="text-xl font-semibold text-stone-900">Privacy Policy</h2>
             <p>
-              MJFolio, LLC collects only the information you choose to give us, such as your name,
-              phone number, email, and property details, so we can respond to your inquiry and discuss
-              a potential purchase.
+              MJFolio, LLC collects the information you choose to give us, such as your name, phone
+              number, email, and property details, so we can respond to your inquiry, discuss a potential
+              purchase or sale, and, if you sign up for land alerts, email you about new properties. Every
+              alert email has an unsubscribe link.
+            </p>
+            <p>
+              This site uses cookies and similar tools from Meta (Facebook) and Google to measure visits
+              and to show our ads to people who have visited. These companies may collect information such
+              as your IP address, browser, and the pages you view. You can opt out of personalized ads in
+              your Facebook and Google ad settings, or block cookies in your browser.
             </p>
             <p>
               We do not sell, rent, or share your personal information with third parties for marketing
