@@ -3,7 +3,8 @@ import { sendMetaLead } from './meta-capi';
 
 // Emails a landing-page form submission to LEAD_TO (defaults to EMAIL_USER).
 // Seller responses come from the home page; buyer inquiries (kind: 'buyer') from /land listings.
-const FIELDS = ['name', 'phone', 'email', 'apn', 'county', 'state', 'intent', 'message', 'property'];
+// src / src_page: the ad or mailer tag (?src=...) the visitor arrived with, and the page it landed on.
+const FIELDS = ['name', 'phone', 'email', 'apn', 'county', 'state', 'intent', 'message', 'property', 'src', 'src_page'];
 
 // Single-line fields get newlines collapsed (keeps the email subject/header clean)
 function clean(v, max, multiline = false) {
@@ -51,6 +52,7 @@ export async function POST(request) {
     `APN:     ${lead.apn || '-'}\n` +
     `County:  ${lead.county || '-'}\n` +
     `State:   ${lead.state || '-'}\n\n` +
+    `Source:  ${lead.src ? `${lead.src} (landed on ${lead.src_page || '-'})` : 'direct / untagged'}\n\n` +
     `Message:\n${lead.message || '-'}\n\n` +
     `Submitted ${when} ET via ${request.headers.get('host') || 'website'}`;
 

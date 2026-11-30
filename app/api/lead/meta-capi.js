@@ -44,7 +44,7 @@ export async function sendMetaLead({ request, lead, form, eventId }) {
       action_source: 'website',
       event_source_url: request.headers.get('referer') || undefined,
       user_data,
-      custom_data: { content_name: lead.property || form, content_category: form },
+      custom_data: { content_name: lead.property || form, content_category: form, src: lead.src || 'direct' },
     }],
     test_event_code: process.env.META_TEST_EVENT_CODE || undefined,
   };

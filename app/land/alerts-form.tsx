@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { newEventId, trackLead } from "../tracking";
+import { getSource, newEventId, trackLead } from "../tracking";
 
 const input =
   "w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 focus:border-green-800 focus:outline-2 focus:outline-offset-1 focus:outline-green-800";
@@ -25,7 +25,7 @@ export default function AlertsForm({ source }: { source: string }) {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, kind: "alerts", property: source, event_id: eventId }),
+        body: JSON.stringify({ ...data, kind: "alerts", property: source, event_id: eventId, ...getSource() }),
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || "send failed");
