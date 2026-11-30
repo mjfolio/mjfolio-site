@@ -129,7 +129,7 @@ export default function LeadForm() {
       <p className="mt-3 text-[15px] text-red-700" role="status" aria-live="polite">{error}</p>
       <p className="mt-1 text-[13px] text-stone-500">
         We only use your information to contact you about your property. We never sell it.{" "}
-        <a href="#privacy" className="underline">Privacy policy</a>.
+        <a href="/privacy" className="underline">Privacy policy</a>.
       </p>
     </form>
   );

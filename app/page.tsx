@@ -131,7 +131,10 @@ export default function Home() {
               If you receive text messages from us, message and data rates may apply. Reply STOP to opt
               out at any time, or HELP for assistance.
             </p>
-            <p>To ask that we delete your information, contact us using the details below.</p>
+            <p>
+              To ask that we delete your information, contact us using the details below.{" "}
+              <a href="/privacy" className="text-green-800 underline">Read the full privacy policy</a>.
+            </p>
           </div>
         </section>
       </main>
@@ -141,7 +144,8 @@ export default function Home() {
           <span>© {new Date().getFullYear()} BeTheNextOwner. All rights reserved. BeTheNextOwner is a brand of MJFolio, LLC.</span>
           <span>
             <a href={TEL} className="text-green-800">{PHONE}</a> ·{" "}
-            <a href="mailto:info@bethenextowner.com" className="text-green-800">info@bethenextowner.com</a>
+            <a href="mailto:info@bethenextowner.com" className="text-green-800">info@bethenextowner.com</a> ·{" "}
+            <a href="/privacy" className="text-green-800">Privacy</a>
           </span>
         </div>
       </footer>
