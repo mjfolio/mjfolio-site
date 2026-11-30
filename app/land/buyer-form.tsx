@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { newEventId, trackLead } from "../tracking";
 
 const input =
   "w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 focus:border-green-800 focus:outline-2 focus:outline-offset-1 focus:outline-green-800";
@@ -23,14 +24,16 @@ export default function BuyerForm({ property, apn, county, state }: { property: 
     if (!data.intent) return setError("Please choose how you'd like to buy.");
 
     setStatus("sending");
+    const eventId = newEventId();
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, kind: "buyer", property, apn, county, state }),
+        body: JSON.stringify({ ...data, kind: "buyer", property, apn, county, state, event_id: eventId }),
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || "send failed");
+      trackLead("buyer", property, eventId);
       setStatus("sent");
     } catch {
       setStatus("idle");

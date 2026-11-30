@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { sendMetaLead } from './meta-capi';
 
 // Emails a landing-page form submission to LEAD_TO (defaults to EMAIL_USER).
 // Seller responses come from the home page; buyer inquiries (kind: 'buyer') from /land listings.
@@ -19,15 +20,23 @@ export async function POST(request) {
   const lead = {};
   for (const f of FIELDS) lead[f] = f === 'message' ? clean(body[f], 3000, true) : clean(body[f], 200);
 
-  if (!lead.name || (!lead.phone && !lead.email) || !lead.intent) {
+  const alerts = body.kind === 'alerts'; // new-land email signup: email only, other fields optional
+  const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email);
+  if (alerts ? !validEmail : !lead.name || (!lead.phone && !lead.email) || !lead.intent) {
     return Response.json({ ok: false, error: 'missing fields' }, { status: 400 });
   }
+  if (alerts) {
+    lead.name ||= '(not given)';
+    lead.intent ||= 'Buyer list signup (no preference given)';
+  }
 
-  const buyer = body.kind === 'buyer';
+  const buyer = body.kind === 'buyer' || alerts;
   const optOut = !buyer && lead.intent.startsWith('Not interested');
   const when = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
   const where = [lead.county, lead.state].filter(Boolean).join(', ');
-  const subject = buyer
+  const subject = alerts
+    ? `Buyer list signup: ${lead.email} – ${lead.intent}`
+    : buyer
     ? `Buyer inquiry: ${lead.name} – ${lead.property || lead.apn || 'land listing'}`
     : optOut
       ? `Opt-out: ${lead.name}${lead.apn ? ` (APN ${lead.apn})` : ''}`
@@ -50,14 +59,20 @@ export async function POST(request) {
     auth: { user: process.env.EMAIL_USER, pass: (process.env.EMAIL_PASSWORD || '').replace(/\s/g, '') },
   });
 
+  // Buyer leads also go to Meta's Conversions API (no-op until configured); seller leads don't.
+  const metaLead = buyer
+    ? sendMetaLead({ request, lead, form: alerts ? 'alerts' : 'buyer', eventId: clean(body.event_id, 64) })
+    : null;
+
   try {
     await transporter.sendMail({
       from: `MJFolio Website <${process.env.EMAIL_USER}>`,
       to: process.env.LEAD_TO || process.env.EMAIL_USER,
-      replyTo: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email) ? lead.email : undefined,
+      replyTo: validEmail ? lead.email : undefined,
       subject,
       text,
     });
+    await metaLead;
     return Response.json({ ok: true });
   } catch (err) {
     console.error(err);

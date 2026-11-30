@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "../site-header";
+import AlertsForm from "./alerts-form";
 import { listings, money, photoSrc } from "./listings";
 
 export const metadata = {
@@ -57,6 +58,10 @@ export default function LandPage() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-12">
+          <AlertsForm source="Land for sale page" />
+        </div>
       </main>
     </div>
   );
