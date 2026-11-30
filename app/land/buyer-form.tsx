@@ -107,7 +107,7 @@ export default function BuyerForm({ property, apn, county, state }: { property: 
       <p className="mt-3 text-[15px] text-red-700" role="status" aria-live="polite">{error}</p>
       <p className="mt-1 text-[13px] text-stone-500">
         We only use your information to contact you about this property. We never sell it.{" "}
-        <Link href="/#privacy" className="underline">Privacy policy</Link>.
+        <Link href="/privacy" className="underline">Privacy policy</Link>.
       </p>
     </form>
   );

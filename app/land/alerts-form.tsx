@@ -82,7 +82,7 @@ export default function AlertsForm({ source }: { source: string }) {
       <p className="mt-3 text-[15px] text-red-700" role="status" aria-live="polite">{error}</p>
       <p className="mt-1 text-[13px] text-stone-500">
         Unsubscribe anytime. We never sell your information.{" "}
-        <Link href="/#privacy" className="underline">Privacy policy</Link>.
+        <Link href="/privacy" className="underline">Privacy policy</Link>.
       </p>
     </form>
   );
