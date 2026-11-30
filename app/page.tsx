@@ -141,7 +141,7 @@ export default function Home() {
           <span>© {new Date().getFullYear()} BeTheNextOwner. All rights reserved. BeTheNextOwner is a brand of MJFolio, LLC.</span>
           <span>
             <a href={TEL} className="text-green-800">{PHONE}</a> ·{" "}
-            <a href="mailto:mjfoliollc@gmail.com" className="text-green-800">mjfoliollc@gmail.com</a>
+            <a href="mailto:info@bethenextowner.com" className="text-green-800">info@bethenextowner.com</a>
           </span>
         </div>
       </footer>
