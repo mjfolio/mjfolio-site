@@ -81,8 +81,10 @@ export async function POST(request) {
     await Promise.all([metaLead, sheetRow]);
     return Response.json({ ok: true });
   } catch (err) {
-    console.error(err);
-    await sheetRow; // still save the lead to the sheet when the email fails
+    console.error('Lead email failed', err);
+    // The lead is safe if the sheet saved it, so the visitor sees the normal thank-you instead of an error.
+    const [, saved] = await Promise.all([metaLead, sheetRow]);
+    if (saved) return Response.json({ ok: true });
     return Response.json({ ok: false, error: 'email failed' }, { status: 500 });
   }
 }

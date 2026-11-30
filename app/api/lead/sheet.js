@@ -1,11 +1,12 @@
 // Adds each lead to the BeTheNextOwner Google Sheet (Buyers / Sellers tabs) through its Apps Script web app.
 // Off unless both are set in Netlify: LEADS_SHEET_URL (the web app URL) and LEADS_SHEET_SECRET.
 // The script lives in LandInvestor/leads_sheet/Code.gs. A sheet failure is logged and never blocks the email.
+// Returns true when the row was saved.
 const URL = process.env.LEADS_SHEET_URL;
 const SECRET = process.env.LEADS_SHEET_SECRET;
 
 export async function addLeadToSheet({ kind, lead }) {
-  if (!URL || !SECRET) return;
+  if (!URL || !SECRET) return false;
   try {
     const res = await fetch(URL, {
       method: 'POST',
@@ -15,8 +16,10 @@ export async function addLeadToSheet({ kind, lead }) {
       signal: AbortSignal.timeout(8000),
     });
     const body = await res.json().catch(() => ({}));
-    if (!res.ok || !body.ok) console.error('Lead sheet', res.status, body);
+    if (res.ok && body.ok) return true;
+    console.error('Lead sheet', res.status, body);
   } catch (err) {
     console.error('Lead sheet', err);
   }
+  return false;
 }
