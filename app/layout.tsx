@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bethenextowner.com"),
-  title: "BeTheNextOwner | MJFolio, LLC",
-  description: "MJFolio, LLC buys vacant land directly from owners.",
+  title: "BeTheNextOwner",
+  description: "BeTheNextOwner buys and sells vacant land directly. No agents, no banks.",
 };
 
 export default function RootLayout({

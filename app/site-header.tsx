@@ -11,7 +11,6 @@ export default function SiteHeader() {
           <span className="text-lg font-bold tracking-tight">
             BeTheNext<span className="text-green-800">Owner</span>
           </span>
-          <span className="text-xs font-medium text-stone-500">by MJFolio, LLC</span>
         </Link>
         <nav className="flex items-center gap-3 sm:gap-6">
           <Link href="/land" className="whitespace-nowrap font-semibold text-stone-700 hover:text-green-800">

@@ -2,26 +2,26 @@ import LeadForm from "./lead-form";
 import SiteHeader, { PHONE, TEL } from "./site-header";
 
 export const metadata = {
-  title: "MJFolio, LLC | We Buy Land",
+  title: "BeTheNextOwner | We Buy Land",
   description:
-    "Got a letter from MJFolio? Respond to your cash offer for your vacant land. No agents, no commissions, and we cover closing costs.",
+    "Got a letter from us? Respond to your cash offer for your vacant land. No agents, no commissions, and we cover closing costs.",
 };
 
 const perks = [
   "No real estate agents and no commissions",
   "We handle the paperwork and cover closing costs",
-  "Closing handled by a licensed title company",
+  "Get paid by check or wire at closing",
   "Sign your paperwork from home, wherever you live",
 ];
 
 const steps = [
   ["Let us know", "Fill out the form or call us. We'll confirm the property details and answer any questions."],
-  ["Sign the agreement", "We send a simple purchase agreement you can sign electronically. A title company opens escrow."],
-  ["Get paid", "The title company handles the deed and pays you at closing by check or wire."],
+  ["Sign the agreement", "We send a simple purchase agreement you can sign electronically, then prepare all the closing documents for you."],
+  ["Get paid", "You sign the deed with a notary, and we pay you by check or wire. We record the deed with the county."],
 ];
 
 const faqs = [
-  ["Is this offer real?", `Yes. MJFolio, LLC is a Florida real estate company that buys vacant land directly from owners. You can call us at ${PHONE} and talk with a real person.`],
+  ["Is this offer real?", `Yes. We're a Florida land company that buys vacant land directly from owners. You can call us at ${PHONE} and talk with a real person.`],
   ["How did you come up with the offer?", "We look at recent land sales nearby, the size of the lot, access, and any issues like wetlands or back taxes. We're happy to walk you through how we got to the number."],
   ["Do I need to travel to close?", "No. Most of our sellers live out of state. Documents can be signed from home, and a mobile notary can come to you if one is needed."],
   ["What if I owe back taxes on the land?", "That's common and usually not a problem. Unpaid taxes can typically be paid out of the sale proceeds at closing. Let us know and we'll sort it out."],
@@ -47,7 +47,7 @@ export default function Home() {
               Sell your land for cash, without the hassle.
             </h1>
             <p className="mb-6 text-lg text-stone-600">
-              We buy vacant land directly from owners. If you received an offer from MJFolio,
+              We buy vacant land directly from owners. If you received an offer letter from us,
               you&apos;re in the right place. Tell us you&apos;re interested and we&apos;ll handle the rest.
             </p>
             <ul className="mb-7 space-y-2.5">
@@ -111,7 +111,7 @@ export default function Home() {
           <div className="mx-auto max-w-5xl space-y-3 px-4 text-sm text-stone-600">
             <h2 className="text-xl font-semibold text-stone-900">Privacy Policy</h2>
             <p>
-              MJFolio, LLC collects the information you choose to give us, such as your name, phone
+              BeTheNextOwner, a brand of MJFolio, LLC, collects the information you choose to give us, such as your name, phone
               number, email, and property details, so we can respond to your inquiry, discuss a potential
               purchase or sale, and, if you sign up for land alerts, email you about new properties. Every
               alert email has an unsubscribe link.
@@ -138,7 +138,7 @@ export default function Home() {
 
       <footer className="border-t border-stone-200 py-7 text-sm text-stone-500">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2.5 px-4">
-          <span>© {new Date().getFullYear()} MJFolio, LLC. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} BeTheNextOwner. All rights reserved. BeTheNextOwner is a brand of MJFolio, LLC.</span>
           <span>
             <a href={TEL} className="text-green-800">{PHONE}</a> ·{" "}
             <a href="mailto:mjfoliollc@gmail.com" className="text-green-800">mjfoliollc@gmail.com</a>

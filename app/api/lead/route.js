@@ -66,7 +66,7 @@ export async function POST(request) {
 
   try {
     await transporter.sendMail({
-      from: `MJFolio Website <${process.env.EMAIL_USER}>`,
+      from: `BeTheNextOwner Website <${process.env.EMAIL_USER}>`,
       to: process.env.LEAD_TO || process.env.EMAIL_USER,
       replyTo: validEmail ? lead.email : undefined,
       subject,
