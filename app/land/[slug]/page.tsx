@@ -4,6 +4,7 @@ import SiteHeader, { PHONE, TEL } from "../../site-header";
 import AlertsForm from "../alerts-form";
 import BuyerForm from "../buyer-form";
 import Gallery from "../gallery";
+import PromoBanner from "../promo-banner";
 import { listings, money, photoSrc } from "../listings";
 
 export const dynamicParams = false;
@@ -40,6 +41,8 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
         <p className="mb-5 text-lg text-stone-600">
           {l.location} · {l.county} County · {l.acres} acres
         </p>
+
+        {l.promo && <PromoBanner {...l.promo} />}
 
         <Gallery photos={l.photos.map((p) => ({ src: photoSrc(l, p), alt: p.alt, w: p.w, h: p.h }))} />
 

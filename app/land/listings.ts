@@ -13,6 +13,7 @@ export type Listing = {
   cashPrice: number;
   docFee: number; // charged on top of cash price and owner-financing down payment
   terms: { down: number; monthly: number; months: number };
+  promo?: { until: string; title: string; text: string }; // time-limited offer banner, hidden after `until`
   lat: number;
   lng: number;
   summary: string;
@@ -37,6 +38,11 @@ export const listings: Listing[] = [
     cashPrice: 9500,
     docFee: 199,
     terms: { down: 499, monthly: 249, months: 48 },
+    promo: {
+      until: "2027-01-01T00:00:00-05:00",
+      title: "🎄 Holiday offer: $199 today, no payments until Feb 1",
+      text: "Pay just the $199 doc fee now. Starting February 1: $249/mo x 50 months, no down payment. Offer ends January 1.",
+    },
     lat: 29.6431,
     lng: -81.8472,
     summary:
