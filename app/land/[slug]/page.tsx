@@ -5,7 +5,7 @@ import AlertsForm from "../alerts-form";
 import BuyerForm from "../buyer-form";
 import Gallery from "../gallery";
 import PromoBanner from "../promo-banner";
-import { listings, money, photoSrc } from "../listings";
+import { financeDetail, financeShort, listings, money, photoSrc } from "../listings";
 
 export const dynamicParams = false;
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!l) return {};
   return {
     title: `${l.title}, ${l.location} | BeTheNextOwner`,
-    description: `${l.summary} ${money(l.cashPrice)} cash or ${money(l.terms.down)} down + ${money(l.terms.monthly)}/mo, plus a ${money(l.docFee)} doc fee.`,
+    description: `${l.summary} ${money(l.cashPrice)} cash or ${financeShort(l)}.`,
     openGraph: { images: [photoSrc(l, l.photos[0])] },
   };
 }
@@ -44,7 +44,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
 
         {l.promo && <PromoBanner {...l.promo} />}
 
-        <Gallery photos={l.photos.map((p) => ({ src: photoSrc(l, p), alt: p.alt, w: p.w, h: p.h }))} />
+        <Gallery photos={l.photos.map((p) => ({ src: photoSrc(l, p), alt: p.alt, w: p.w, h: p.h, contain: p.contain }))} />
 
         <div className="grid items-start gap-8 md:grid-cols-[1.2fr_1fr] md:gap-10">
           <div>
@@ -60,7 +60,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                   {money(l.terms.monthly)}<span className="text-lg font-semibold">/mo</span>
                 </p>
                 <p className="text-stone-600">
-                  {money(l.terms.down)} down + {money(l.docFee)} doc fee, {l.terms.months} months. No credit check.
+                  {financeDetail(l)}
                 </p>
               </div>
             </div>
