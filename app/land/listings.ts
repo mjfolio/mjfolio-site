@@ -46,11 +46,11 @@ export const listings: Listing[] = [
     lat: 29.6431,
     lng: -81.8472,
     summary:
-      "Quiet, wooded homesite under live oaks and tall pines, with road frontage and Flood Zone X.",
+      "Quiet, wooded homesite under live oaks and tall pines, with road frontage, outside the flood hazard area.",
     description: [
       "Own your own piece of Florida with as little as $499 down. This 0.23-acre lot sits on Hudson St in Interlachen Lakes Estates, a rural neighborhood of wooded lots and scattered homes just outside the small town of Interlachen.",
       "The lot is covered in mature live oaks hung with Spanish moss, with tall pines and palmettos toward the back. It fronts a graded sand road, one lot in from Morrison Rd, and power lines run along the road nearby.",
-      "It sits in FEMA Flood Zone X, an area of minimal flood hazard. That's great for building, camping, or simply holding land in a growing part of North Central Florida, between Gainesville and Palatka.",
+      "It sits outside FEMA's flood hazard area (Zone X, minimal flood risk), so lenders don't require flood insurance. That's great for building, camping, or simply holding land in a growing part of North Central Florida, between Gainesville and Palatka.",
       "No HOA. Pay cash, or take it home with low monthly payments and no credit check.",
     ],
     facts: [
@@ -59,7 +59,7 @@ export const listings: Listing[] = [
       ["Parcel (APN)", "12-10-24-4081-0690-0060"],
       ["Legal", "Interlachen Lakes Ests Unit 22, Blk 69 Lot 6"],
       ["Road access", "Hudson St, graded sand road"],
-      ["Flood zone", "Zone X (minimal flood hazard)"],
+      ["Flood zone", "Outside the flood hazard area (Zone X, minimal risk)"],
       ["Power", "Power lines along the road nearby"],
       ["Water / sewer", "Well and septic needed"],
       ["Annual taxes", "About $90 (2025)"],
