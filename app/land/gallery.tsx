@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
-type Pic = { src: string; alt: string; w: number; h: number };
+type Pic = { src: string; alt: string; w: number; h: number; contain?: boolean };
 
 // Thumbnails swap the main photo; clicking the main photo opens a full-screen viewer.
 export default function Gallery({ photos }: { photos: Pic[] }) {
@@ -44,7 +44,7 @@ export default function Gallery({ photos }: { photos: Pic[] }) {
           fill
           priority
           sizes="(min-width: 1024px) 992px, 100vw"
-          className={p.w / p.h < 1.3 ? "object-contain" : "object-cover"}
+          className={p.contain || p.w / p.h < 1.3 ? "object-contain" : "object-cover"}
         />
         <span className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-sm font-semibold text-white">
           {active + 1} / {photos.length} · Click to enlarge
