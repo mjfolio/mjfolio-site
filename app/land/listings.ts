@@ -37,13 +37,13 @@ export const listings: Listing[] = [
     county: "Putnam",
     state: "FL",
     acres: 0.23,
-    cashPrice: 7900,
+    cashPrice: 9500,
     docFee: 199,
-    terms: { down: 0, monthly: 199, months: 50 },
+    terms: { down: 0, monthly: 209, months: 60 },
     promo: {
       until: "2027-01-01T00:00:00-05:00",
       title: "Holiday offer: $199 today, no payments until Feb 1",
-      text: "Pay just the $199 doc fee now. Starting February 1: $199/mo x 50 months, no down payment. Offer ends January 1.",
+      text: "Pay just the $199 doc fee now. Starting February 1: $209/mo x 60 months, no down payment. Offer ends January 1.",
     },
     lat: 29.6431,
     lng: -81.8472,
@@ -95,13 +95,13 @@ export const listings: Listing[] = [
     county: "Putnam",
     state: "FL",
     acres: 0.23,
-    cashPrice: 8900,
+    cashPrice: 9900,
     docFee: 199,
-    terms: { down: 0, monthly: 229, months: 50 },
+    terms: { down: 0, monthly: 219, months: 60 },
     promo: {
       until: "2027-01-01T00:00:00-05:00",
       title: "Holiday offer: $199 today, no payments until Feb 1",
-      text: "Pay just the $199 doc fee now. Starting February 1: $229/mo x 50 months, no down payment. Offer ends January 1.",
+      text: "Pay just the $199 doc fee now. Starting February 1: $219/mo x 60 months, no down payment. Offer ends January 1.",
     },
     lat: 29.38706,
     lng: -81.6161,
@@ -144,19 +144,19 @@ export const listings: Listing[] = [
     county: "Putnam",
     state: "FL",
     acres: 0.22,
-    cashPrice: 6900,
+    cashPrice: 8900,
     docFee: 199,
-    terms: { down: 0, monthly: 179, months: 50 },
+    terms: { down: 0, monthly: 199, months: 60 },
     promo: {
       until: "2027-01-01T00:00:00-05:00",
       title: "Holiday offer: $199 today, no payments until Feb 1",
-      text: "Pay just the $199 doc fee now. Starting February 1: $179/mo x 50 months, no down payment. Offer ends January 1.",
+      text: "Pay just the $199 doc fee now. Starting February 1: $199/mo x 60 months, no down payment. Offer ends January 1.",
     },
     lat: 29.70279,
     lng: -81.86196,
     summary: "Affordable wooded homesite in Interlachen Lakes Estates, with road frontage, outside the flood hazard area.",
     description: [
-      "Our most affordable lot: $199 today, $0 down, then $179 a month. This 0.22-acre wooded lot fronts Topper St in Interlachen Lakes Estates, a rural neighborhood of wooded lots and scattered homes about 6 miles north of the town of Interlachen.",
+      "Our most affordable lot: $199 today, $0 down, then $199 a month. This 0.22-acre wooded lot fronts Topper St in Interlachen Lakes Estates, a rural neighborhood of wooded lots and scattered homes about 6 miles north of the town of Interlachen.",
       "The whole lot is outside FEMA's flood hazard area (Zone X, minimal flood risk), so lenders don't require flood insurance, and it's a good spot to build later, camp, or simply hold land in North Central Florida, between Gainesville and Palatka.",
       "No HOA, and taxes are about $85 a year. An old private utility easement over the lot has been released of record, so the title is clean.",
       "Pay cash, or take it home with low monthly payments and no credit check.",
@@ -186,7 +186,7 @@ export const listings: Listing[] = [
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const photoSrc = (l: Listing, p: Photo) => `/land/${l.slug}/${p.file}`;
 
-// "$199 today, then $249/mo x 50" when there is no down payment; otherwise "$499 down + $249/mo".
+// "$199 today, then $209/mo" when there is no down payment; otherwise "$499 down + $249/mo".
 export const financeShort = (l: Listing) =>
   l.terms.down === 0
     ? `${money(l.docFee)} today, then ${money(l.terms.monthly)}/mo`
