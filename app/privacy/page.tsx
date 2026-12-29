@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-4 py-10 text-[15px] leading-relaxed text-stone-700">
         <h1 className="text-[clamp(28px,5vw,40px)] font-bold tracking-tight text-stone-900">Privacy Policy</h1>
-        <p className="mt-1 text-sm text-stone-500">Effective November 30, 2026</p>
+        <p className="mt-1 text-sm text-stone-500">Effective December 29, 2026</p>
 
         <h2 className={h2}>What we collect</h2>
         <p>
@@ -37,8 +37,8 @@ export default function PrivacyPage() {
         <p>
           We do not sell or rent your personal information. We share it only with the providers that run our website,
           email, phone and mail. Phone numbers and text-message opt-in information are never shared with third
-          parties or affiliates for marketing. Message and data rates may apply to texts; reply STOP to opt out or
-          HELP for help.
+          parties or affiliates for marketing. Message frequency varies. Message and data rates may apply to texts; reply STOP to opt out or
+          HELP for help. See our <a href="/terms" className="text-green-800 underline">Text Messaging Terms</a>.
         </p>
 
         <h2 id="delete" className={`${h2} scroll-mt-6`}>Deleting your information</h2>

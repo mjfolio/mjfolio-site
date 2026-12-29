@@ -145,7 +145,8 @@ export default function Home() {
           <span>
             <a href={TEL} className="text-green-800">{PHONE}</a> ·{" "}
             <a href="mailto:info@bethenextowner.com" className="text-green-800">info@bethenextowner.com</a> ·{" "}
-            <a href="/privacy" className="text-green-800">Privacy</a>
+            <a href="/privacy" className="text-green-800">Privacy</a> ·{" "}
+            <a href="/terms" className="text-green-800">Terms</a>
           </span>
         </div>
       </footer>
