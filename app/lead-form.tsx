@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import TextUs from "./text-us";
 import { getSource } from "./tracking";
 
 const input =
@@ -131,6 +132,7 @@ export default function LeadForm() {
         We only use your information to contact you about your property. We never sell it.{" "}
         <a href="/privacy" className="underline">Privacy policy</a>.
       </p>
+      <TextUs />
     </form>
   );
 }

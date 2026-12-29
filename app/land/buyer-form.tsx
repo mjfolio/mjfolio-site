@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import TextUs from "../text-us";
 import { getSource, newEventId, trackLead } from "../tracking";
 
 const input =
@@ -109,6 +110,7 @@ export default function BuyerForm({ property, apn, county, state }: { property: 
         We only use your information to contact you about this property. We never sell it.{" "}
         <Link href="/privacy" className="underline">Privacy policy</Link>.
       </p>
+      <TextUs />
     </form>
   );
 }
