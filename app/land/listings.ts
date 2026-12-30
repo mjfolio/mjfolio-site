@@ -19,6 +19,8 @@ export type Listing = {
   summary: string;
   description: string[];
   facts: [string, string][];
+  corners: [string, number, number][]; // approximate, from the county parcel map (LandInvestor/PutnamCo/corners.py)
+  nearby: [string, string][]; // driving distance
   photos: Photo[];
 };
 
@@ -52,22 +54,37 @@ export const listings: Listing[] = [
     description: [
       "Own your own piece of Florida for $199 today, with $0 down. This 0.23-acre lot sits on Hudson St in Interlachen Lakes Estates, a rural neighborhood of wooded lots and scattered homes just outside the small town of Interlachen.",
       "The lot is covered in mature live oaks hung with Spanish moss, with tall pines and palmettos toward the back. It fronts a graded sand road, one lot in from Morrison Rd, and power lines run along the road nearby.",
-      "It sits outside FEMA's flood hazard area (Zone X, minimal flood risk), so lenders don't require flood insurance. That's great for building, camping, or simply holding land in a growing part of North Central Florida, between Gainesville and Palatka.",
+      "It sits outside FEMA's flood hazard area (Zone X, minimal flood risk), so lenders don't require flood insurance. It's a good spot to build, bring a mobile home, or simply hold land in a growing part of North Central Florida, between Gainesville and Palatka.",
       "No HOA. Pay cash, or take it home with low monthly payments and no credit check.",
     ],
     facts: [
-      ["Size", "0.23 acres"],
+      ["Size", "0.23 acres (about 75 x 125 ft)"],
       ["County", "Putnam County, FL"],
       ["Parcel (APN)", "12-10-24-4081-0690-0060"],
       ["Legal", "Interlachen Lakes Ests Unit 22, Blk 69 Lot 6"],
-      ["Road access", "Hudson St, graded sand road"],
+      ["Road access", "About 75 ft of frontage on Hudson St, graded sand road"],
       ["Flood zone", "Outside the flood hazard area (Zone X, minimal risk)"],
       ["Power", "Power lines along the road nearby"],
       ["Water / sewer", "Well and septic needed"],
       ["Annual taxes", "About $90 (2025)"],
       ["HOA", "None"],
-      ["Zoning", "Residential. Verify allowed uses with Putnam County Planning & Zoning"],
+      ["Zoning", "R-2, Residential. Confirm your planned use with Putnam County Planning & Zoning"],
+      ["Homes", "Site-built, modular and mobile homes are allowed uses, with county permits"],
+      ["Setbacks", "Front 25 ft, sides 10 ft, rear 10 ft"],
       ["GPS (approx.)", "29.6431, -81.8472"],
+    ],
+    corners: [
+      ["South", 29.642721, -81.847089],
+      ["Southeast", 29.642820, -81.846908],
+      ["North", 29.643113, -81.847115],
+      ["Northwest", 29.642999, -81.847322],
+    ],
+    nearby: [
+      ["Interlachen", "5 miles"],
+      ["Palatka", "15 miles"],
+      ["Keystone Heights", "18 miles"],
+      ["Gainesville", "33 miles"],
+      ["St. Augustine", "43 miles"],
     ],
     photos: [
       drone("01_aerial_lot.jpg", "Overhead drone view of the wooded lot along Hudson St"),
@@ -125,8 +142,23 @@ export const listings: Listing[] = [
       ["Power", "Power at the road"],
       ["Water / sewer", "Well and septic needed"],
       ["Annual taxes", "About $51 (2025)"],
-      ["Zoning", "Verify allowed uses with Putnam County Planning & Zoning"],
+      ["Zoning", "R-2, Residential. Confirm your planned use with Putnam County Planning & Zoning"],
+      ["Homes", "The county's R-2 zoning allows site-built, modular and mobile homes, and there are mobile homes on nearby lots. The POA's recorded restrictions prohibit mobile homes and require a 75 ft wide building plot on the lots they cover (this lot is about 74 ft wide). This lot isn't on the original 1984 list of covered lots, so confirm with the POA before planning a home"],
       ["GPS (approx.)", "29.38706, -81.61610"],
+    ],
+    corners: [
+      ["Southwest", 29.386910, -81.616186],
+      ["Southeast", 29.386912, -81.615953],
+      ["Northeast", 29.387280, -81.615958],
+      ["Northwest", 29.387279, -81.616192],
+    ],
+    nearby: [
+      ["Lake George POA park", "2 miles"],
+      ["Crescent City", "8 miles"],
+      ["Welaka", "9 miles"],
+      ["Palatka", "26 miles"],
+      ["DeLand", "40 miles"],
+      ["Daytona Beach", "54 miles"],
     ],
     photos: [
       aerial("02_aerial_lake_park.jpg", "Aerial map of Paradise Lakes showing the lot and the private lake park on Lake George"),
@@ -162,23 +194,38 @@ export const listings: Listing[] = [
     summary: "Affordable wooded homesite in Interlachen Lakes Estates, with road frontage, outside the flood hazard area.",
     description: [
       "Our most affordable lot: $199 today, $0 down, then $199 a month. This 0.22-acre wooded lot fronts Topper St in Interlachen Lakes Estates, a rural neighborhood of wooded lots and scattered homes about 6 miles north of the town of Interlachen.",
-      "The whole lot is outside FEMA's flood hazard area (Zone X, minimal flood risk), so lenders don't require flood insurance, and it's a good spot to build later, camp, or simply hold land in North Central Florida, between Gainesville and Palatka.",
+      "The whole lot is outside FEMA's flood hazard area (Zone X, minimal flood risk), so lenders don't require flood insurance, and it's a good spot to build later, bring a mobile home, or simply hold land in North Central Florida, between Gainesville and Palatka.",
       "No HOA, and taxes are about $85 a year. An old private utility easement over the lot has been released of record, so the title is clean.",
       "Pay cash, or take it home with low monthly payments and no credit check.",
     ],
     facts: [
-      ["Size", "0.22 acres"],
+      ["Size", "0.22 acres (about 75 x 125 ft)"],
       ["County", "Putnam County, FL"],
       ["Parcel (APN)", "24-09-24-4076-1410-0080"],
       ["Legal", "Interlachen Lakes Estates, Frederick Town, Unit 17, Blk 141 Lot 8 (MB 5 P 27)"],
-      ["Road access", "Topper St, county sand road"],
+      ["Road access", "About 75 ft of frontage on Topper St, county sand road"],
       ["Flood zone", "Outside the flood hazard area (Zone X, minimal risk)"],
       ["Water / sewer", "Well and septic needed"],
       ["Annual taxes", "About $85 (2025)"],
       ["HOA", "None"],
       ["Easements", "Prior private utility easement released (OR 1803/1916)"],
-      ["Zoning", "Residential. Verify allowed uses with Putnam County Planning & Zoning"],
+      ["Zoning", "R-2, Residential. Confirm your planned use with Putnam County Planning & Zoning"],
+      ["Homes", "Site-built, modular and mobile homes are allowed uses, with county permits"],
+      ["Setbacks", "Front 25 ft, sides 10 ft, rear 10 ft"],
       ["GPS (approx.)", "29.70279, -81.86196"],
+    ],
+    corners: [
+      ["Southeast", 29.702656, -81.861864],
+      ["Northeast", 29.703000, -81.861867],
+      ["Northwest", 29.702998, -81.862103],
+      ["Southwest", 29.702655, -81.862100],
+    ],
+    nearby: [
+      ["Interlachen", "8 miles"],
+      ["Keystone Heights", "15 miles"],
+      ["Palatka", "17 miles"],
+      ["Gainesville", "34 miles"],
+      ["St. Augustine", "45 miles"],
     ],
     photos: [
       aerial("01_aerial_lot.jpg", "Overhead aerial of the lot outlined on Topper St"),

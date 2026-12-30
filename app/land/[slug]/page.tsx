@@ -65,6 +65,22 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
 
+            <h2 className="mb-3 text-2xl font-bold tracking-tight">How owner financing works</h2>
+            <ol className="mb-7 list-decimal space-y-2 rounded-2xl border border-stone-200 bg-white py-5 pl-10 pr-5 text-stone-700">
+              <li>
+                <strong>Sign and pay {money(l.terms.down + l.docFee)}.</strong>{" "}
+                {l.terms.down === 0
+                  ? "That's the one-time doc fee. There's no down payment, no bank and no credit check."
+                  : `That's ${money(l.terms.down)} down plus the ${money(l.docFee)} doc fee. No bank and no credit check.`}
+              </li>
+              <li>
+                <strong>Pay {money(l.terms.monthly)} a month for {l.terms.months} months.</strong> Your agreement lists the due dates.
+              </li>
+              <li>
+                <strong>Get the deed.</strong> We transfer the property to you once your payments are complete.
+              </li>
+            </ol>
+
             <h2 className="mb-3 text-2xl font-bold tracking-tight">About this property</h2>
             <div className="mb-7 space-y-3 text-stone-700">
               {l.description.map((p) => <p key={p}>{p}</p>)}
@@ -82,6 +98,35 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             <a href={mapUrl} target="_blank" className="font-semibold text-green-800 underline">
               Open location in Google Maps
             </a>
+
+            <h2 className="mb-3 mt-7 text-2xl font-bold tracking-tight">Lot corners</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {l.corners.map(([name, lat, lng]) => (
+                <li key={name} className="rounded-xl border border-stone-200 bg-white px-4 py-2.5">
+                  <span className="block font-semibold">{name}</span>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
+                    target="_blank"
+                    className="text-green-800 underline"
+                  >
+                    {lat.toFixed(6)}, {lng.toFixed(6)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-sm text-stone-500">
+              Approximate GPS points from the county parcel map, to help you find the lot. Not a survey.
+            </p>
+
+            <h2 className="mb-3 mt-7 text-2xl font-bold tracking-tight">What&apos;s nearby</h2>
+            <ul className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white">
+              {l.nearby.map(([place, dist]) => (
+                <li key={place} className="flex justify-between gap-3 px-4 py-2.5">
+                  <span className="font-semibold">{place}</span>
+                  <span className="text-stone-700">about {dist}</span>
+                </li>
+              ))}
+            </ul>
             <p className="mt-6 text-sm text-stone-500">
               Information is believed accurate but not guaranteed. Buyers should verify zoning, utilities, and
               intended use with the county before purchase.
