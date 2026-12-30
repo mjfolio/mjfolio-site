@@ -63,7 +63,7 @@ export default function AlertsForm({ source }: { source: string }) {
             <option value="">Looking for… (optional)</option>
             <option>A homesite to live on now</option>
             <option>Land to build on later</option>
-            <option>A getaway for camping or recreation</option>
+            <option>A weekend getaway or recreation</option>
             <option>An investment</option>
           </select>
         </div>
